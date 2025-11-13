@@ -34,11 +34,18 @@
 
 #include <stdio.h>
 
+// 声明获取core id的汇编函数
+extern "C" unsigned int get_core_id();
+
 int main(void)
 {
+    unsigned int core_id = get_core_id();
     unsigned int r = 1337;
 
-    printf("Hello World! %d\n", r);
+    
+    for(int i=0;i<1000*core_id;i++);
+
+    printf("Hello World from Core %d! Value: %d\n", core_id, r);
 
 	while (1)
 	{

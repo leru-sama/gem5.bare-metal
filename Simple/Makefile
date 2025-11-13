@@ -39,6 +39,7 @@ all: main.elf
 
 main.elf: $(OBJS) $(LNK_SCRIPT) Makefile
 	$(CC) $(LNK_FILE_OPT) -o $@ $(OBJS) $(LNK_OPT)
+	cp *.elf ~/gem5_workspace
 
 boot.o: Makefile
 	$(CPP) boot.s $(CFLAGS) | $(AS) $(ASFLAGS) -o boot.o

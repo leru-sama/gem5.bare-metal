@@ -41,7 +41,7 @@ SECTIONS
     .data : { *(.data) }
     .bss : { *(.bss COMMON) }
     . = ALIGN(8);
-    . = . + 0x1000; /* 4kB of stack memory */
+    . = . + 0x4000; /* 16kB of stack memory for multiple cores (4 cores * 4KB each) */
     stack_top = .;
     PROVIDE (end = .)   ;
 }

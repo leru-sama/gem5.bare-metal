@@ -34,6 +34,22 @@
 
 .global _Reset
 _Reset:
- LDR sp, =stack_top
+ // 获取当前CPU的core id
+ MRC p15, 0, r0, c0, c0, 5  // 读取MPIDR寄存器
+ AND r0, r0, #0xFF          // 提取Affinity0字段（core id）
+ 
+ // 设置栈指针，为每个core分配不同的栈空间
+ LDR r1, =stack_top
+ MOV r2, #0x1000            // 每个core的栈大小为4KB
+ MUL r3, r0, r2             // 计算当前core的栈偏移
+ SUB sp, r1, r3             // 设置栈指针
+ 
  BL main
  B .
+
+// 获取core id的函数
+.global get_core_id
+get_core_id:
+ MRC p15, 0, r0, c0, c0, 5  // 读取MPIDR寄存器
+ AND r0, r0, #0xFF          // 提取Affinity0字段（core id）
+ BX lr
